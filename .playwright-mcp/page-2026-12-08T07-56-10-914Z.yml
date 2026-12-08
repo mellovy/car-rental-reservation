@@ -1,0 +1,10 @@
+- generic [active] [ref=f6e1]:
+  - iframe [aria-hidden] [ref=f6e2]
+  - generic [ref=f6e4]:
+    - status [ref=f6e5]:
+      - generic [aria-hidden] [ref=f6e6]: 
+      - text: Loading...
+    - generic [ref=f6e7]:
+      - banner
+      - heading "Loading..." [level=1] [ref=f6e9]
+      - contentinfo

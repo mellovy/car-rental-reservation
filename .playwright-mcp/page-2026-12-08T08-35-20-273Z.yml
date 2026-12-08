@@ -1,0 +1,154 @@
+- generic [active] [ref=f4e1]:
+  - iframe [aria-hidden] [ref=f4e2]
+  - generic [ref=f4e4]:
+    - banner [ref=f4e5]:
+      - link "Skip to page content" [ref=f4e6] [cursor=pointer]:
+        - /url: javascript:void(0)
+      - navigation "Primary" [ref=f4e9]:
+        - link "Go to Car Rental Homepage" [ref=f4e11] [cursor=pointer]:
+          - /url: "?id=car_availability"
+          - img "Car Rental Logo" [ref=f4e12]
+    - main [ref=f4e18]:
+      - heading "Car Availability" [level=1] [ref=f4e19]
+      - generic [ref=f4e36]:
+        - generic [ref=f4e37]:
+          - heading "Find your ride" [level=1] [ref=f4e38]
+          - paragraph [ref=f4e39]: 11 cars in the fleet · book by the day, week or month
+        - generic [ref=f4e40]:
+          - button "All cars" [ref=f4e41] [cursor=pointer]
+          - button "hatchback" [ref=f4e42] [cursor=pointer]
+          - button "sedan" [ref=f4e43] [cursor=pointer]
+          - button "suv" [ref=f4e44] [cursor=pointer]
+          - button "van" [ref=f4e45] [cursor=pointer]
+          - button "Available only" [ref=f4e46] [cursor=pointer]
+        - generic [ref=f4e47]:
+          - generic [ref=f4e48]:
+            - generic [ref=f4e49]:
+              - heading "Honda City" [level=3] [ref=f4e50]
+              - generic [ref=f4e51]: Sedan
+            - generic [ref=f4e52]:
+              - generic [ref=f4e53]: 5 seats
+              - generic [ref=f4e54]: $1,700.00 /day
+            - paragraph [ref=f4e55]: Sedan with automatic transmission, air conditioning and a comfortable interior. A solid everyday ride.
+            - generic [ref=f4e57]:
+              - generic [ref=f4e58]: 2026-12-29 → 2026-12-30
+              - generic [ref=f4e59]: 2027-01-13 → 2027-01-18
+              - generic [ref=f4e60]:
+                - text: "Next free:"
+                - strong [ref=f4e61]: 2026-12-08
+            - link "Reserve" [ref=f4e63] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=8f8ca5b99374d710076630a97bba1088"
+          - generic [ref=f4e64]:
+            - generic [ref=f4e65]:
+              - heading "Hyundai Starex" [level=3] [ref=f4e66]
+              - generic [ref=f4e67]: Van
+            - generic [ref=f4e68]:
+              - generic [ref=f4e69]: 12 seats
+              - generic [ref=f4e70]: $4,000.00 /day
+            - paragraph [ref=f4e71]: 12-seater van with automatic transmission and air conditioning. Roomy and reliable for group travel.
+            - generic [ref=f4e72]: Available now
+            - link "Reserve" [ref=f4e75] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=6f8ca5b99374d710076630a97bba109b"
+          - generic [ref=f4e76]:
+            - generic [ref=f4e77]:
+              - heading "Mazda CX-5" [level=3] [ref=f4e78]
+              - generic [ref=f4e79]: SUV
+            - generic [ref=f4e80]:
+              - generic [ref=f4e81]: 5 seats
+              - generic [ref=f4e82]: $3,000.00 /day
+            - paragraph [ref=f4e83]: 5-seater SUV with automatic transmission, air conditioning and a smooth, quiet ride. Great for city and highway driving.
+            - generic [ref=f4e84]: Available now
+            - link "Reserve" [ref=f4e87] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=849ce5b99374d710076630a97bba1081"
+          - generic [ref=f4e88]:
+            - generic [ref=f4e89]:
+              - heading "Mitsubishi Mirage" [level=3] [ref=f4e90]
+              - generic [ref=f4e91]: Hatchback
+            - generic [ref=f4e92]:
+              - generic [ref=f4e93]: 5 seats
+              - generic [ref=f4e94]: $1,500.00 /day
+            - paragraph [ref=f4e95]: Compact hatchback with automatic transmission, air conditioning and low fuel consumption. Easy to handle and park.
+            - generic [ref=f4e97]:
+              - generic [ref=f4e98]: 2026-12-09 → 2026-12-12
+              - generic [ref=f4e99]:
+                - text: "Next free:"
+                - strong [ref=f4e100]: 2026-12-08
+            - link "Reserve" [ref=f4e102] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=20302f2d93605b10076630a97bba1003"
+          - generic [ref=f4e103]:
+            - generic [ref=f4e104]:
+              - heading "Mitsubishi Montero Sport" [level=3] [ref=f4e105]
+              - generic [ref=f4e106]: SUV
+            - generic [ref=f4e107]:
+              - generic [ref=f4e108]: 7 seats
+              - generic [ref=f4e109]: $3,500.00 /day
+            - paragraph [ref=f4e110]: 7-seater SUV with automatic transmission and air conditioning. High ground clearance and a powerful diesel engine for long drives.
+            - generic [ref=f4e111]: Available now
+            - link "Reserve" [ref=f4e114] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=678ca5b99374d710076630a97bba10f2"
+          - generic [ref=f4e115]:
+            - generic [ref=f4e116]:
+              - heading "Nissan Almera" [level=3] [ref=f4e117]
+              - generic [ref=f4e118]: Sedan
+            - generic [ref=f4e119]:
+              - generic [ref=f4e120]: 5 seats
+              - generic [ref=f4e121]: $1,600.00 /day
+            - paragraph [ref=f4e122]: Compact sedan with automatic transmission, air conditioning and good fuel economy. Easy to drive and park.
+            - generic [ref=f4e123]: Available now
+            - link "Reserve" [ref=f4e126] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=878ca5b99374d710076630a97bba10b0"
+          - generic [ref=f4e127]:
+            - generic [ref=f4e128]:
+              - heading "Toyota Fortuner" [level=3] [ref=f4e129]
+              - generic [ref=f4e130]: SUV
+            - generic [ref=f4e131]:
+              - generic [ref=f4e132]: 7 seats
+              - generic [ref=f4e133]: $3,500.00 /day
+            - paragraph [ref=f4e134]: 7-seater SUV with automatic transmission, air conditioning and a spacious trunk. Ideal for family trips.
+            - generic [ref=f4e135]: Available now
+            - link "Reserve" [ref=f4e138] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=bffdd7ed93a05b10076630a97bba1048"
+          - generic [ref=f4e139]:
+            - generic [ref=f4e140]:
+              - heading "Toyota Hiace" [level=3] [ref=f4e141]
+              - generic [ref=f4e142]: Van
+            - generic [ref=f4e143]:
+              - generic [ref=f4e144]: 15 seats
+              - generic [ref=f4e145]: $4,500.00 /day
+            - paragraph [ref=f4e146]: 15-seater van with automatic transmission and air conditioning. Ideal for large groups, airport transfers and out-of-town trips.
+            - generic [ref=f4e147]: Available now
+            - link "Reserve" [ref=f4e150] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=3f8ce5b99374d710076630a97bba104f"
+          - generic [ref=f4e151]:
+            - generic [ref=f4e152]:
+              - heading "Toyota Innova" [level=3] [ref=f4e153]
+              - generic [ref=f4e154]: SUV
+            - generic [ref=f4e155]:
+              - generic [ref=f4e156]: 7 seats
+              - generic [ref=f4e157]: $3,200.00 /day
+            - paragraph [ref=f4e158]: 7-seater MPV with automatic transmission, air conditioning and generous luggage space. A comfortable choice for families and small groups.
+            - generic [ref=f4e159]: Available now
+            - link "Reserve" [ref=f4e162] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=1f8ca5b99374d710076630a97bba10d6"
+          - generic [ref=f4e163]:
+            - generic [ref=f4e164]:
+              - heading "Toyota Vios" [level=3] [ref=f4e165]
+              - generic [ref=f4e166]: Sedan
+            - generic [ref=f4e167]:
+              - generic [ref=f4e168]: 5 seats
+              - generic [ref=f4e169]: $1,800.00 /day
+            - paragraph [ref=f4e170]: Compact sedan with a manual transmission, fuel efficient and easy to park. Good for city driving.
+            - generic [ref=f4e171]: Available now
+            - link "Reserve" [ref=f4e174] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=588e572193e05b10076630a97bba1014"
+          - generic [ref=f4e175]:
+            - generic [ref=f4e176]:
+              - heading "Toyota Wigo" [level=3] [ref=f4e177]
+              - generic [ref=f4e178]: Hatchback
+            - generic [ref=f4e179]:
+              - generic [ref=f4e180]: 5 seats
+              - generic [ref=f4e181]: $1,300.00 /day
+            - paragraph [ref=f4e182]: Small hatchback with automatic transmission and air conditioning. The most economical option for city errands.
+            - generic [ref=f4e183]: Available now
+            - link "Reserve" [ref=f4e186] [cursor=pointer]:
+              - /url: "?id=reserve_a_car&car=ff8ce5b99374d710076630a97bba1021"

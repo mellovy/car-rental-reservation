@@ -4,47 +4,6 @@ Rendered from `write-journal.jsonl` (the last 200 entries, newest last). The JSO
 
 | Time | Action | Target | Fields | Result |
 | --- | --- | --- | --- | --- |
-| 2026-11-27T10:44:53.689Z | update | sp_widget/1c826df19334d710076630a97bba10c6 | template, css | applied |
-| 2026-11-27T10:44:54.701Z | update | sp_widget/b482adf19334d710076630a97bba101c | template, css | applied |
-| 2026-11-27T10:45:11.539Z | update | sp_widget/b482adf19334d710076630a97bba101c | script, template | applied |
-| 2026-11-27T10:45:27.676Z | update | sp_widget/4df721319374d710076630a97bba1054 | script, template, css | applied |
-| 2026-11-27T10:45:28.178Z | create | sp_row/682fedfd9374d710076630a97bba10cb | sp_container, order, class_name, sys_name, sys_scope | applied |
-| 2026-11-27T10:45:28.683Z | create | sp_column/742fedfd9374d710076630a97bba10d5 | sp_row, order, size, class_name, sys_name, sys_scope | applied |
-| 2026-11-27T10:45:29.222Z | create | sp_instance/b82f6dbd9374d710076630a97bba103b | sp_column, sp_widget, title, order, active, roles, id, sys_scope | applied |
-| 2026-11-27T10:45:38.549Z | update | sp_widget/800377e193645b10076630a97bba104e | template | applied |
-| 2026-11-27T10:48:50.127Z | update | sp_widget/1e95e7d893681310076630a97bba107d | client_script, template | applied |
-| 2026-11-27T10:50:27.148Z | update | sp_widget/1e95e7d893681310076630a97bba107d | script, template | applied |
-| 2026-11-27T10:51:07.105Z | create | sys_security_acl_role | sys_security_acl, sys_user_role | refused |
-| 2026-11-27T10:51:07.449Z | create | sys_security_acl_role | sys_security_acl, sys_user_role | refused |
-| 2026-11-27T10:51:07.811Z | create | sys_security_acl | name, operation, type, active, script, condition, description, sys_scope | refused |
-| 2026-11-27T10:51:08.131Z | create | sys_security_acl | name, operation, type, active, script, condition, description, sys_scope | refused |
-| 2026-11-27T10:51:34.047Z | create | sys_user_has_role/65803db193b4d710076630a97bba10cf | user, role, state | applied |
-| 2026-11-27T10:51:43.111Z | create | sys_security_acl_role | sys_security_acl, sys_user_role | refused |
-| 2026-11-27T10:51:43.452Z | create | sys_security_acl_role | sys_security_acl, sys_user_role | refused |
-| 2026-11-27T10:51:43.820Z | create | sys_security_acl | name, operation, type, active, script, condition, description, sys_scope | refused |
-| 2026-11-27T10:51:44.165Z | create | sys_security_acl | name, operation, type, active, script, condition, description, sys_scope | refused |
-| 2026-11-27T10:52:42.161Z | delete | sys_user_has_role/65803db193b4d710076630a97bba10cf | — | applied |
-| 2026-11-27T10:56:47.011Z | update | sp_widget/800377e193645b10076630a97bba104e | script | applied |
-| 2026-11-27T10:57:19.141Z | update | x_2203703_car_re_0_car/1f8ca5b99374d710076630a97bba10d6 | description | applied |
-| 2026-11-27T10:57:20.106Z | update | x_2203703_car_re_0_car/3f8ce5b99374d710076630a97bba104f | description | applied |
-| 2026-11-27T10:57:21.149Z | update | x_2203703_car_re_0_car/6f8ca5b99374d710076630a97bba109b | description | applied |
-| 2026-11-27T10:57:22.009Z | update | x_2203703_car_re_0_car/678ca5b99374d710076630a97bba10f2 | description | applied |
-| 2026-11-27T10:57:22.782Z | update | x_2203703_car_re_0_car/849ce5b99374d710076630a97bba1081 | description | applied |
-| 2026-11-27T10:57:23.569Z | update | x_2203703_car_re_0_car/878ca5b99374d710076630a97bba10b0 | description | applied |
-| 2026-11-27T10:57:24.415Z | update | x_2203703_car_re_0_car/8f8ca5b99374d710076630a97bba1088 | description | applied |
-| 2026-11-27T10:57:25.190Z | update | x_2203703_car_re_0_car/ff8ce5b99374d710076630a97bba1021 | description | applied |
-| 2026-11-27T10:57:25.999Z | update | x_2203703_car_re_0_car/20302f2d93605b10076630a97bba1003 | description | applied |
-| 2026-11-27T10:58:32.778Z | create | catalog_script_client/0422bd7593b4d710076630a97bba1075 | name, cat_item, type, ui_type, active, applies_catalog, applies_req_item, applies_sc_cart, script, description, sys_scope | applied |
-| 2026-11-27T10:58:40.557Z | update | catalog_script_client/0422bd7593b4d710076630a97bba1075 | ui_type | applied |
-| 2026-11-27T11:00:38.802Z | update | sp_rectangle_menu_item/0536783890e94230aea8b85ec9a530a4 | page, type, url | applied |
-| 2026-11-27T11:00:39.574Z | update | sp_rectangle_menu_item/919aa785396a44a18a1d04860f073883 | page, type, url | applied |
-| 2026-11-27T11:00:40.384Z | update | sp_rectangle_menu_item/61639d54dc5e4b6591b508c9173f3109 | page, type, url | applied |
-| 2026-11-27T11:00:41.256Z | update | sp_rectangle_menu_item/18870f1ab02e45748d1f261711cc7a84 | type, url, page | applied |
-| 2026-11-27T11:00:51.162Z | update | sp_rectangle_menu_item/0536783890e94230aea8b85ec9a530a4 | type, url, test_url | applied |
-| 2026-11-27T11:00:52.055Z | update | sp_rectangle_menu_item/919aa785396a44a18a1d04860f073883 | type, url, test_url | applied |
-| 2026-11-27T11:00:52.842Z | update | sp_rectangle_menu_item/61639d54dc5e4b6591b508c9173f3109 | type, url, test_url | applied |
-| 2026-11-27T11:00:53.595Z | update | sp_rectangle_menu_item/18870f1ab02e45748d1f261711cc7a84 | type, url, test_url | applied |
-| 2026-11-27T11:01:31.528Z | update | sp_widget/1c826df19334d710076630a97bba10c6 | script | applied |
 | 2026-11-27T11:01:32.428Z | update | sp_widget/b482adf19334d710076630a97bba101c | script | applied |
 | 2026-11-27T11:02:36.895Z | create | sys_cache_flush/b303fdf593b4d710076630a97bba10b2 | name, level | applied |
 | 2026-11-27T11:04:51.502Z | update | sp_widget/4df721319374d710076630a97bba1054 | client_script | applied |
@@ -204,3 +163,44 @@ Rendered from `write-journal.jsonl` (the last 200 entries, newest last). The JSO
 | 2026-11-27T11:50:47.264Z | update | sp_widget/800377e193645b10076630a97bba104e | script, template | applied |
 | 2026-11-27T11:50:48.644Z | update | sp_widget/1e95e7d893681310076630a97bba107d | script, template | applied |
 | 2026-11-27T11:50:49.454Z | create | sys_cache_flush/8e1ef9bd93f4d710076630a97bba1066 | name, level | applied |
+| 2026-12-08T07:52:03.670Z | update | question_choice/c315353d93b4d710076630a97bba1082 | value | applied |
+| 2026-12-08T07:55:44.019Z | update | sys_properties/225b6a5fc0a8016400be95bf109ad07e | value | applied |
+| 2026-12-08T07:55:47.170Z | create | sys_cache_flush/eec139d193415350076630a97bba10d5 | name, level | applied |
+| 2026-12-08T07:56:59.147Z | update | sys_user/005d500b536073005e0addeeff7b12f4 | time_zone | applied |
+| 2026-12-08T07:56:59.849Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d3f | time_zone | applied |
+| 2026-12-08T07:57:00.547Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d55 | time_zone | applied |
+| 2026-12-08T07:57:01.219Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d5e | time_zone | applied |
+| 2026-12-08T07:57:01.915Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d64 | time_zone | applied |
+| 2026-12-08T07:57:02.599Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d6d | time_zone | applied |
+| 2026-12-08T07:57:03.313Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d76 | time_zone | applied |
+| 2026-12-08T07:57:04.004Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d7f | time_zone | applied |
+| 2026-12-08T07:57:04.760Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d88 | time_zone | applied |
+| 2026-12-08T07:57:05.448Z | update | sys_user/02826bf03710200044e0bfc8bcbe5d91 | time_zone | applied |
+| 2026-12-08T07:57:06.141Z | update | sys_user/0382abf03710200044e0bfc8bcbe5d42 | time_zone | applied |
+| 2026-12-08T07:57:06.900Z | update | sys_user/04d8edbdb7517210693cfeb0be11a9ca | time_zone | applied |
+| 2026-12-08T07:57:07.604Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d41 | time_zone | applied |
+| 2026-12-08T07:57:08.296Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d57 | time_zone | applied |
+| 2026-12-08T07:57:09.009Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d66 | time_zone | applied |
+| 2026-12-08T07:57:09.798Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d6f | time_zone | applied |
+| 2026-12-08T07:57:10.521Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d78 | time_zone | applied |
+| 2026-12-08T07:57:11.295Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d81 | time_zone | applied |
+| 2026-12-08T07:57:11.973Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d8a | time_zone | applied |
+| 2026-12-08T07:57:12.636Z | update | sys_user/06826bf03710200044e0bfc8bcbe5d93 | time_zone | applied |
+| 2026-12-08T07:57:13.537Z | update | sys_user/06f97342c37030009b5efcfc5bba8fc3 | time_zone | applied |
+| 2026-12-08T07:57:14.250Z | update | sys_user/0782abf03710200044e0bfc8bcbe5d3b | time_zone | applied |
+| 2026-12-08T07:57:14.940Z | update | sys_user/0782abf03710200044e0bfc8bcbe5d44 | time_zone | applied |
+| 2026-12-08T07:57:15.637Z | update | sys_user/0802b90dc3313000bac1addbdfba8fdb | time_zone | applied |
+| 2026-12-08T07:57:16.301Z | update | sys_user/08e4bcf053231300e321ddeeff7b12f8 | time_zone | applied |
+| 2026-12-08T07:57:17.261Z | update | sys_user/0a826bf03710200044e0bfc8bcbe5d43 | time_zone | applied |
+| 2026-12-08T07:57:17.942Z | update | sys_user/0a826bf03710200044e0bfc8bcbe5d59 | time_zone | applied |
+| 2026-12-08T07:57:18.611Z | update | sys_user/0a826bf03710200044e0bfc8bcbe5d68 | time_zone | applied |
+| 2026-12-08T07:57:19.288Z | update | sys_user/0a826bf03710200044e0bfc8bcbe5d71 | time_zone | applied |
+| 2026-12-08T07:57:19.962Z | update | sys_user/0a826bf03710200044e0bfc8bcbe5d7a | time_zone | applied |
+| 2026-12-08T07:57:40.448Z | update | sys_user/d58624b8932c9310076630a97bba107e | time_zone | applied |
+| 2026-12-08T07:57:41.513Z | update | sys_user/4b6f9f0e93a81f10076630a97bba10bd | time_zone | applied |
+| 2026-12-08T07:57:42.576Z | update | sys_user/753d1f0a93a81f10076630a97bba10af | time_zone | applied |
+| 2026-12-08T07:57:43.659Z | update | sys_user/754bd6d493601310076630a97bba10d9 | time_zone | applied |
+| 2026-12-08T07:57:44.781Z | update | sys_user/5abc1a9893601310076630a97bba1083 | time_zone | applied |
+| 2026-12-08T08:30:23.857Z | update | sp_portal/0c0cc72193605b10076630a97bba107b | title | applied |
+| 2026-12-08T08:30:24.792Z | create | sys_cache_flush/75b9b95593815350076630a97bba102c | name, level | applied |
+| 2026-12-08T08:34:57.691Z | update | sp_portal/0c0cc72193605b10076630a97bba107b | logo_alt_text | applied |
