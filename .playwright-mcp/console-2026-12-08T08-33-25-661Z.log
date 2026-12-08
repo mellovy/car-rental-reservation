@@ -1,8 +1,0 @@
-[    1430ms] [LOG] amb.MessageClient [INFO] >>> connection exists, request satisfied @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    2435ms] [LOG] amb.ServerConnection [INFO] _initializeSubscriptionCommandSender: SubscriptionCommandSender is enabled @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    2673ms] [LOG] amb.TransportManagement [INFO] Connected using transport websocket @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    2673ms] [LOG] amb.TransportManagement [INFO] Removed failed registry transports after connect: {} @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    8644ms] [WARNING] Need to call setKeys with a valid apiKey @ https://dev409824.service-now.com/scripts/js_includes_sp_defer.js?v=11-18-2026_1917&sysparm_substitute=false:2
-[    8649ms] [WARNING] No current page in dataContext, skipping click handling @ https://dev409824.service-now.com/scripts/js_includes_sp_defer.js?v=11-18-2026_1917&sysparm_substitute=false:2
-[   79372ms] [WARNING] Need to call setKeys with a valid apiKey @ https://dev409824.service-now.com/scripts/js_includes_sp_defer.js?v=11-18-2026_1917&sysparm_substitute=false:2
-[   79372ms] [WARNING] No current page in dataContext, skipping click handling @ https://dev409824.service-now.com/scripts/js_includes_sp_defer.js?v=11-18-2026_1917&sysparm_substitute=false:2

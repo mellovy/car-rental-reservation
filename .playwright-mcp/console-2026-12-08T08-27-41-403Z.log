@@ -1,4 +1,0 @@
-[     918ms] [LOG] amb.MessageClient [INFO] >>> connection exists, request satisfied @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    1823ms] [LOG] amb.ServerConnection [INFO] _initializeSubscriptionCommandSender: SubscriptionCommandSender is enabled @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    2054ms] [LOG] amb.TransportManagement [INFO] Connected using transport websocket @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
-[    2054ms] [LOG] amb.TransportManagement [INFO] Removed failed registry transports after connect: {} @ https://dev409824.service-now.com/scripts/dist/sp_min.jsx?v=11-18-2026_1917:15
