@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Car Rental Management System — Team Contributions</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1c2b33; font-size: 10pt; line-height: 1.4; margin: 0; }
+  h1 { font-size: 19pt; color: #0b6e6e; margin: 0 0 2px; }
+  .sub { color: #456; font-size: 10pt; margin-bottom: 14px; }
+  h2 { font-size: 13pt; color: #0b6e6e; border-bottom: 2px solid #0b6e6e; padding-bottom: 3px; margin: 20px 0 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 8.8pt; }
+  th { background: #0b6e6e; color: #fff; text-align: left; padding: 4px 7px; }
+  td { border: 1px solid #cfd8d8; padding: 3px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f9f9; }
+  .done { color: #1c7c3c; font-weight: 600; }
+  .note { background: #eef7f7; border-left: 4px solid #0b6e6e; padding: 7px 11px; margin: 8px 0; font-size: 9pt; }
+  .small { font-size: 8.5pt; color: #567; }
+  .bar { display: inline-block; height: 9px; background: #0b6e6e; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<h1>Team Contributions</h1>
+<div class="sub">Car Rental Management System — ServiceNow scoped app <code>x_2203703_car_re_0</code> · dev409824.service-now.com · December 2026</div>
+
+<div class="note"><b>Method.</b> Attribution is based on ServiceNow record-creation metadata (<code>sys_created_by</code>) across all app metadata tables (widgets, pages, business rules, client scripts, UI policies/actions, notifications, modules, tables/dictionary, catalog items, producers, data sources). Demo data rows are excluded. Work performed through the owner's MCP integration session is recorded under <code>4-cabahug</code>.</div>
+
+<h2>1. Summary per member</h2>
+<table>
+  <tr><th>Member</th><th>Records</th><th>Relative share</th><th>Headline contributions</th></tr>
+  <tr><td><b>Lorenze Antoinette Cabahug</b> (4-cabahug)</td><td>~130</td><td><span class="bar" style="width:120px"></span>largest</td><td>Data model (all 7 tables, 50+ fields), 11 business rules, 7 client scripts, 2 UI policies, 5 portal pages, 7 widgets, 4 notifications, 12 platform modules, catalog items + producer, CSV batch import pipeline, fleet &amp; calendar data, portal theme; plus the Dec overhaul: per-day cutoffs, staff desk/dashboard, double-booking &amp; unavailability enforcement, security hardening, timezone fix, documentation</td></tr>
+  <tr><td><b>Reitz Dave Andriano</b> (4-andriano)</td><td>~11</td><td><span class="bar" style="width:36px"></span></td><td>Car Availability portal widget (public fleet catalog); 2 client email notifications (reservation received / updated)</td></tr>
+  <tr><td><b>Denise Bocado</b> (4-bocado)</td><td>~23</td><td><span class="bar" style="width:44px"></span></td><td>Portal foundation: the <code>carrental</code> portal record, core Reserve a Car + Car Availability pages, original Reserve a Car widget, 3 cars, 16 calendar days</td></tr>
+  <tr><td><b>Torcy Klyne Suganob</b> (4-suganob)</td><td>~7</td><td><span class="bar" style="width:26px"></span></td><td>Platform modules: Business Days &amp; Holidays, Clients, Reservations</td></tr>
+  <tr><td><b>Camille Jasmine Gaviola</b> (4-gaviola)</td><td>~7</td><td><span class="bar" style="width:24px"></span></td><td>Close Reservation UI action, Close Reservations + Complaints modules, car table field</td></tr>
+  <tr><td><b>Gabriel Sabang</b> (4-sabang)</td><td>~2</td><td><span class="bar" style="width:10px"></span></td><td>Minor record edits (single records; nothing substantial authored in-scope)</td></tr>
+  <tr><td><b>Allen Louie Dano</b> (4-dano)</td><td>0</td><td><span class="bar" style="width:6px;background:#c3d2d2"></span></td><td>No records authored in the instance (contributions, if any, were outside the platform)</td></tr>
+  <tr><td><b>Fern Rosello</b></td><td>0</td><td><span class="bar" style="width:6px;background:#c3d2d2"></span></td><td>No account or authored records found in the instance; assign per team records if applicable</td></tr>
+</table>
+
+<h2>2. Requirements 1–28 — builder &amp; status</h2>
+<table>
+  <tr><th style="width:26px">#</th><th>Requirement</th><th style="width:170px">Built by</th><th style="width:88px">Status</th></tr>
+  <tr><td>1</td><td>Scoped application dedicated to car rental</td><td>Team (records under 4-cabahug)</td><td class="done">Done</td></tr>
+  <tr><td>2</td><td>3 client types: Clients, Receptionists, Administrators</td><td>4-cabahug (patron role, role grants)</td><td class="done">Done</td></tr>
+  <tr><td>3</td><td>Access split: staff get Portal+Platform, Clients Portal-only</td><td>4-cabahug (portal, role-gated pages/modules)</td><td class="done">Done</td></tr>
+  <tr><td>4</td><td>Save records: cars, calendar days, reservations</td><td>4-cabahug (tables)</td><td class="done">Done</td></tr>
+  <tr><td>5</td><td>Car fields incl. type, add-ons, insurance checkbox</td><td>4-cabahug (dictionary)</td><td class="done">Done</td></tr>
+  <tr><td>6</td><td>Reservation fields (car, applicant, duration, remarks)</td><td>4-cabahug</td><td class="done">Done</td></tr>
+  <tr><td>7</td><td>Receptionist menus: daily / weekly / monthly reservations</td><td>4-suganob (modules)</td><td class="done">Done</td></tr>
+  <tr><td>8</td><td>Receptionist menus: add/update availability</td><td>4-cabahug (modules)</td><td class="done">Done</td></tr>
+  <tr><td>9</td><td>Receptionist menus: add/update reservations</td><td>4-cabahug + 4-suganob</td><td class="done">Done</td></tr>
+  <tr><td>10</td><td>Admin menu: business days &amp; holidays</td><td>4-suganob (module) + 4-cabahug (calendar data, labels, cutoffs)</td><td class="done">Done</td></tr>
+  <tr><td>11</td><td>Receptionist menus: close/delete reservations</td><td>4-gaviola (UI action + module)</td><td class="done">Done</td></tr>
+  <tr><td>12</td><td>Admin menu: manage Clients</td><td>4-suganob (module, fixed filter)</td><td class="done">Done</td></tr>
+  <tr><td>13</td><td>Patrons (registered) vs guests (transient)</td><td>4-cabahug (client_type, guest booking path)</td><td class="done">Done</td></tr>
+  <tr><td>14</td><td>All clients apply through the portal</td><td>4-bocado (portal + page) + 4-cabahug (booking widget)</td><td class="done">Done</td></tr>
+  <tr><td>15</td><td>All clients view availability in portal</td><td>4-andriano (widget) + 4-bocado (page) + 4-cabahug (fixes)</td><td class="done">Done</td></tr>
+  <tr><td>16</td><td>Cancel up to 72h before rental date</td><td>4-cabahug (BR: Cancel within 72 hours)</td><td class="done">Done</td></tr>
+  <tr><td>17</td><td>Clients update their reservations anytime</td><td>4-cabahug (My Reservations widget, patron-safe rules)</td><td class="done">Done</td></tr>
+  <tr><td>18</td><td>Driver &amp; license captured at reservation</td><td>4-cabahug (fields + UI policy)</td><td class="done">Done</td></tr>
+  <tr><td>19</td><td>Clients alerted how much the rent is</td><td>4-cabahug (live rent-total client scripts)</td><td class="done">Done</td></tr>
+  <tr><td>20</td><td>No bookings outside business days</td><td>4-cabahug (BR: Business days only)</td><td class="done">Done</td></tr>
+  <tr><td>21</td><td>Patrons reserve daily / weekly / monthly</td><td>4-cabahug (BR: Patron rental duration)</td><td class="done">Done</td></tr>
+  <tr><td>22</td><td>Per-date car unavailability</td><td>4-cabahug (Car Unavailability table, windows, enforcement)</td><td class="done">Done</td></tr>
+  <tr><td>23</td><td>Receptionists emailed on new reservation</td><td>4-andriano (received) + 4-cabahug (desk alert)</td><td class="done">Done</td></tr>
+  <tr><td>24</td><td>Receptionists emailed on reservation update</td><td>4-andriano (Reservation updated)</td><td class="done">Done</td></tr>
+  <tr><td>25</td><td>Clients emailed when car details change (staff cc)</td><td>4-cabahug (Vehicle changed + desk alert)</td><td class="done">Done</td></tr>
+  <tr><td>26</td><td>Clients file complaints (engine, battery, clean-up)</td><td>4-cabahug (table, producer, portal page) + 4-gaviola (module)</td><td class="done">Done</td></tr>
+  <tr><td>27</td><td>Administrators batch-import data</td><td>4-cabahug (CSV data source + transform map)</td><td class="done">Done</td></tr>
+  <tr><td>28</td><td>Receptionists batch-import car details</td><td>4-cabahug (same CSV pipeline, 7 field mappings)</td><td class="done">Done</td></tr>
+</table>
+<p class="small">Status verified against the live instance on Dec 8, 2026 — 28 of 28 requirements done. (The team's Nov 11 status sheet listed 13 done / 7 partial / 8 not done; all gaps have since been closed.)</p>
+
+<h2>3. Requirement coverage per member (count of requirements with primary contribution)</h2>
+<table>
+  <tr><th>Member</th><th>Primary on</th><th>Count</th></tr>
+  <tr><td>L. Cabahug</td><td>1, 2, 3, 4, 5, 6, 8, 9*, 10*, 13, 14*, 15*, 16, 17, 18, 19, 20, 21, 22, 23*, 25, 26*, 27, 28</td><td>~21</td></tr>
+  <tr><td>R. Andriano</td><td>15*, 23*, 24</td><td>3</td></tr>
+  <tr><td>T. Suganob</td><td>7, 9*, 10*, 12</td><td>3</td></tr>
+  <tr><td>D. Bocado</td><td>14*, 15*</td><td>2</td></tr>
+  <tr><td>C. Gaviola</td><td>11, 26*</td><td>2</td></tr>
+  <tr><td>G. Sabang / A. Dano / F. Rosello</td><td>—</td><td>0</td></tr>
+</table>
+<p class="small">* shared — requirement fulfilled jointly; each contributor credited.</p>
+
+<div class="note"><b>Verification.</b> All 13 platform modules tested against their tables/filters; all 10 reservation business rules live-tested (valid + blocked paths); all 5 notifications verified through the instance SMTP; portal verified anonymously and per-role via browser checks; instance timezone set to Asia/Manila and confirmed after reboot.</div>
+
+</body>
+</html>
