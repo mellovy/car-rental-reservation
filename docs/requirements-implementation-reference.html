@@ -1,0 +1,381 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Car Rental Management System â€” Requirements Implementation Reference</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #16262e; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1 { font-size: 21pt; color: #0b6e6e; margin: 0 0 4px; }
+  .sub { color: #456; font-size: 11pt; margin-bottom: 14px; }
+  h2 { font-size: 13.5pt; color: #fff; background: #0b6e6e; border-radius: 6px; padding: 7px 12px; margin: 26px 0 10px; page-break-after: avoid; }
+  h2 .reqno { display: inline-block; background: #fff; color: #0b6e6e; border-radius: 4px; padding: 0 8px; margin-right: 9px; font-size: 12pt; }
+  h3 { font-size: 11.5pt; color: #124c4c; margin: 15px 0 5px; page-break-after: avoid; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 10px 20px; padding: 0; }
+  li { margin: 3.5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #0b6e6e; color: #fff; text-align: left; padding: 5px 8px; }
+  td { border: 1px solid #cfd8d8; padding: 4px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f9f9; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef4f4; padding: 1px 4px; border-radius: 3px; }
+  .item { page-break-inside: avoid; margin: 0 0 6px; padding: 2px 2px 4px; }
+  .status { display: inline-block; background: #d9efe2; color: #1c7c3c; border-radius: 4px; padding: 1px 10px; font-weight: 700; font-size: 9.5pt; letter-spacing: .4px; }
+  .who { color: #567; font-size: 9.3pt; }
+  .demo { background: #f6fbfb; border: 1.5px dashed #7fb3b3; border-radius: 6px; padding: 7px 11px; margin: 7px 0 12px; font-size: 9.7pt; }
+  .demo b { color: #0b6e6e; text-transform: uppercase; letter-spacing: .5px; font-size: 8.8pt; }
+  .note { background: #eef7f7; border-left: 4px solid #0b6e6e; padding: 8px 12px; margin: 10px 0; font-size: 10pt; }
+  .cover { text-align: center; padding-top: 140px; page-break-after: always; }
+  .cover .meta { margin-top: 36px; color: #678; font-size: 10pt; line-height: 1.7; }
+  .toc { columns: 2; column-gap: 26px; margin: 6px 0 4px; padding: 0; list-style: none; }
+  .toc li { margin: 3px 0; font-size: 9.6pt; break-inside: avoid; }
+  .toc a { color: #16262e; text-decoration: none; }
+  .toc .n { display: inline-block; min-width: 22px; color: #0b6e6e; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Requirements Implementation Reference</h1>
+  <p style="font-size:12pt;color:#456">Car Rental Management System â€” ServiceNow Scoped Application<br/>One section per requirement (1â€“28): what was built, where it lives, how it is verified</p>
+  <div class="meta">
+    Instance: dev409824.service-now.com Â· Scope: <code>x_2203703_car_re_0</code><br/>
+    Service Portal: <code>/carrental</code> Â· Update set: <code>feed5a8d93b49310076630a97bba1054</code><br/>
+    Verified live: December 8â€“9, 2026 Â· Status: 28 / 28 Done<br/>
+    Companion documents: Full Documentation (PDF) Â· Team Contributions (PDF)
+  </div>
+</div>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li><span class="n">&bull;</span> Conventions</li>
+<li><span class="n">1</span> Scoped application dedicated to Car Rental</li>
+<li><span class="n">2</span> Three client types: Clients, Receptionists, Administrators</li>
+<li><span class="n">3</span> Access split: staff get Portal + Platform, Clients get Portal only</li>
+<li><span class="n">4</span> Save records: available cars, calendar days, scheduled reservations</li>
+<li><span class="n">5</span> Car fields: name, description, type, add-ons, seating, rent, insurance</li>
+<li><span class="n">6</span> Reservation fields: car, applicant, rental duration, remarks</li>
+<li><span class="n">7</span> Receptionist menus: daily / weekly / monthly reservations</li>
+<li><span class="n">8</span> Receptionist menus: add / update availability</li>
+<li><span class="n">9</span> Receptionist menus: add / update reservations</li>
+<li><span class="n">10</span> Administrator menu: business days and holidays</li>
+<li><span class="n">11</span> Receptionist menus: close / delete reservations</li>
+<li><span class="n">12</span> Administrator menu: manage Clients</li>
+<li><span class="n">13</span> Two kinds of clients: patrons (registered) and guests (transient)</li>
+<li><span class="n">14</span> All clients apply for rental through the portal only</li>
+<li><span class="n">15</span> All clients view car availability in the portal</li>
+<li><span class="n">16</span> Cancel a reservation 72 hours before the rental date</li>
+<li><span class="n">17</span> Clients can update their reservations anytime</li>
+<li><span class="n">18</span> Driver and driver's license specified when reserving</li>
+<li><span class="n">19</span> Clients alerted how much the rent is</li>
+<li><span class="n">20</span> Cars can't be booked outside business days</li>
+<li><span class="n">21</span> Patrons can reserve daily, weekly, or monthly</li>
+<li><span class="n">22</span> A car can be unavailable on non-holidays / within business days</li>
+<li><span class="n">23</span> Receptionists notified via email when a car is reserved</li>
+<li><span class="n">24</span> Receptionists notified via email when a reservation is updated</li>
+<li><span class="n">25</span> Clients notified when car details change (receptionists cc'd)</li>
+<li><span class="n">26</span> Clients can file a complaint (engine, battery, clean-up)</li>
+<li><span class="n">27</span> Administrators batch-import data</li>
+<li><span class="n">28</span> Receptionists batch-import car details</li>
+<li><span class="n">&bull;</span> Cross-cutting guarantees (not in the numbered spec, but enforced)</li>
+</ul>
+<h2>Conventions</h2>
+<ul>
+  <li><b>Portal paths</b> are relative to <code>https://dev409824.service-now.com</code>.</li>
+  <li><b>Staff</b> = roles <code>x_2203703_car_re_0.receptionist</code> / <code>.admin</code>; staff logic bypasses patron-only restrictions everywhere.</li>
+  <li>Every listed business rule is a <b>before insert/update rule on the reservation table</b> unless noted otherwise, and every one is active.</li>
+  <li>Test accounts: <code>test.patron</code> (patron), <code>test.receptionist</code>, <code>test.admin</code>. Anonymous visitors use the portal without an account.</li>
+</ul>
+
+<h2><span class="reqno">1</span> Scoped application dedicated to Car Rental</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” app scope + all metadata under one update set</span></p>
+<ul>
+  <li>Application <b>Car Rental Management System</b>, scope <code>x_2203703_car_re_0</code>, scope sys_id <code>c44142c493a49710aedd367efaba103a</code>.</li>
+  <li>All 200+ artifacts (7 tables, 15 widgets/pages, 11 rules, 5 notifications, 13 modules, catalog, import pipeline) live in this scope; changes captured in update set <code>feed5a8d93b49310076630a97bba1054</code>.</li>
+</ul>
+<div class="demo"><b>Verify:</b> System Definition â†’ Application â†’ "Car Rental Management System"; every artifact listed in this document is visible in its tables filtered by scope.</div>
+</div>
+
+<h2><span class="reqno">2</span> Three client types: Clients, Receptionists, Administrators</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” patron role added after the Nov audit; grants via sys_user_role_contains</span></p>
+<ul>
+  <li>Roles: <code>patron</code> <code>e76468b4932c9310076630a97bba107a</code>, <code>receptionist</code> <code>184142c493a49710aedd367efaba10e1</code>, <code>admin</code> <code>984142c493a49710aedd367efaba10c8</code>.</li>
+  <li>Test users bound to roles: <code>test.patron</code>, <code>test.receptionist</code>, <code>test.admin</code> (+30 sample users for the Clients module).</li>
+  <li>Patrons intentionally have no platform modules â€” portal only (Req 3).</li>
+</ul>
+<div class="demo"><b>Verify:</b> log in as each test user; only staff see the "Car Rental" app in All modules.</div>
+</div>
+
+<h2><span class="reqno">3</span> Access split: staff get Portal + Platform, Clients get Portal only</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” role-restricted pages, staff redirect, module gating</span></p>
+<ul>
+  <li>Platform: the single app menu and all 13 modules require <code>receptionist</code> and/or <code>admin</code> (normalized roles; bare "admin" cleaned).</li>
+  <li>Portal: staff-only pages are role-restricted (<code>desk</code> = receptionist+admin, <code>admin_console</code> = admin).</li>
+  <li><b>Staff Redirect</b> widget (on patron pages): staff hitting Home / Reserve / My Reservations are bounced to Desk or Dashboard; patrons never see staff views.</li>
+  <li><b>Staff Links</b> widget hides the patron header nav for staff and renders the "Dashboard Â· Desk" chip bar.</li>
+</ul>
+<div class="demo"><b>Verify:</b> as test.admin open <code>/carrental</code> â†’ lands on Dashboard; as test.receptionist â†’ lands on Desk; logged out / as test.patron â†’ availability page.</div>
+</div>
+
+<h2><span class="reqno">4</span> Save records: available cars, calendar days, scheduled reservations</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>Tables: <code>x_2203703_car_re_0_car</code> (11 rows), <code>x_2203703_car_re_0_cal_day</code> (50 rows), <code>x_2203703_car_re_0_reservation</code> (bookings).</li>
+  <li>Supporting: <code>..._car_unavail</code> (dated out-of-service windows), <code>..._complaint</code>, <code>..._car_import</code> (import staging).</li>
+</ul>
+<div class="demo"><b>Verify:</b> open each list module; create/edit a row.</div>
+</div>
+
+<h2><span class="reqno">5</span> Car fields: name, description, type, add-ons, seating, rent, insurance</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 50 dictionary fields authored; insurance is a true checkbox</span></p>
+<ul>
+  <li>Fields: name Â· description Â· <b>type</b> (7 choices: van, hatchback, coupe, convertible, sedan, suv, pickup) Â· <b>add_ons</b> (glide_list, 5 choices) Â· seating_capacity Â· rent Â· <b>available</b> (boolean) Â· <b>insurance</b> (boolean â€” "has insurance added or not", per spec).</li>
+  <li>Fleet: 11 vehicles â‚±1,300â€“â‚±4,500/day (Vios 1800, City 1700, Almera 1600, Mirage 1500, Wigo 1300, Fortuner 3500, Innova 3200, Montero 3500, CX-5 3000, Starex 4000, Hiace 4500). Fortuner currently insurance=true.</li>
+</ul>
+<div class="demo"><b>Verify:</b> Car Availability module â†’ form shows checkbox for insurance; portal cards show type/seats/rent.</div>
+</div>
+
+<h2><span class="reqno">6</span> Reservation fields: car, applicant, rental duration, remarks</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>Core: car (ref) Â· applicant (patron user; empty for guests) Â· rental_duration (daily/weekly/monthly) Â· remarks.</li>
+  <li>Operational: start_date, end_date, state (default <code>reserved</code>; <code>closed</code>, <code>cancelled</code>), driver_name, drivers_license, client_type (patron/guest), guest_name, guest_email, guest_contact_number.</li>
+</ul>
+<div class="demo"><b>Verify:</b> New Reservation module or portal form shows all fields.</div>
+</div>
+
+<h2><span class="reqno">7</span> Receptionist menus: daily / weekly / monthly reservations</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-suganob</span></p>
+<ul>
+  <li>Modules: Daily Reservations (200), Weekly (250), Monthly (260) â€” each a list on <code>_reservation</code> filtered by <code>rental_duration</code>.</li>
+</ul>
+<div class="demo"><b>Verify:</b> All â†’ Car Rental â†’ each module lists only its duration.</div>
+</div>
+
+<h2><span class="reqno">8</span> Receptionist menus: add / update availability</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-cabahug</span></p>
+<ul>
+  <li>Car Availability (400, list) and New Car Availability (500, new form) on <code>_car</code> â€” toggling <code>available</code> and editing fleet.</li>
+</ul>
+<div class="demo"><b>Verify:</b> set a car's Available=false â†’ portal card flips to "Out of service"; reservation rules then block it (Req 22/BR 90).</div>
+</div>
+
+<h2><span class="reqno">9</span> Receptionist menus: add / update reservations</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-cabahug + 4-suganob</span></p>
+<ul>
+  <li>New Reservation (600, form) and All Reservations (700, list) on <code>_reservation</code>.</li>
+</ul>
+<div class="demo"><b>Verify:</b> create a reservation platform-side; staff bypass patron-only rules (duration, cutoff).</div>
+</div>
+
+<h2><span class="reqno">10</span> Administrator menu: business days and holidays</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” module 4-suganob; calendar data 4-cabahug</span></p>
+<ul>
+  <li>Business Days and Holidays module (100) on <code>_cal_day</code>; <code>day_type</code> = Business Day / Holiday, plus <code>label</code> (holiday name) and <code>cutoff_time</code> (default 15:00).</li>
+  <li>Calendar: Monâ€“Fri 2026-11-23 â†’ 2027-01-29 all business days with 15:00 cutoff; holidays: Nov 30 Bonifacio Day, Dec 8 Immaculate Conception, Dec 24â€“25 Christmas, Dec 31 New Year's Eve, Jan 1 New Year's Day.</li>
+  <li>Also visualized as a month grid on the admin Dashboard.</li>
+</ul>
+<div class="demo"><b>Verify:</b> add a Saturday as business day â†’ bookable; mark a date holiday â†’ blocked (Req 20).</div>
+</div>
+
+<h2><span class="reqno">11</span> Receptionist menus: close / delete reservations</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-gaviola</span></p>
+<ul>
+  <li>Close Reservations module (650, reserved list) + <b>Close Reservation</b> UI action (sets state=closed with one click) + <b>Returned</b> button on the Desk queue.</li>
+  <li>Delete rights for receptionist via ACL; closed/cancelled rows free the car dates immediately.</li>
+</ul>
+<div class="demo"><b>Verify:</b> Desk â†’ "Returned" on an active row â†’ state closed, car becomes free.</div>
+</div>
+
+<h2><span class="reqno">12</span> Administrator menu: manage Clients</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-suganob (filter fixed in Dec)</span></p>
+<ul>
+  <li>Clients module (300) on <code>sys_user</code>, admin-only, filter <code>roles=x_2203703_car_re_0.patron</code>.</li>
+</ul>
+<div class="demo"><b>Verify:</b> module shows patron users (e.g., test.patron); staff can reset passwords/timezones here.</div>
+</div>
+
+<h2><span class="reqno">13</span> Two kinds of clients: patrons (registered) and guests (transient)</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” client_type + full guest booking path</span></p>
+<ul>
+  <li><code>client_type</code> = patron | guest. Guest bookings store guest_name, guest_email, guest_contact_number instead of applicant.</li>
+  <li>Guest create ACLs allow anonymous insert (empty-script allow + <code>answer=true</code>); portal Reserve form shows guest contact fields only when logged out (complaint form likewise).</li>
+</ul>
+<div class="demo"><b>Verify:</b> book logged-out â†’ reservation appears with client_type=guest and contact details; email goes to guest address.</div>
+</div>
+
+<h2><span class="reqno">14</span> All clients apply for rental through the portal only</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” portal 4-bocado; booking widget 4-cabahug</span></p>
+<ul>
+  <li>Portal <code>/carrental</code> (sp_portal "Car Rental", homepage Car Availability) is the client entry point; header menu items all direct URLs.</li>
+  <li><b>Reserve a Car</b> widget (<code>800377e193645b10076630a97bba104e</code>): two-column form + sidebar; client+server validation for car, dates, business day, holiday, cutoff, overlap, unavailability, driver fields, guest contact; success/error banners; staff walk-in form on Desk (cutoff bypass).</li>
+</ul>
+<div class="demo"><b>Verify:</b> <code>/carrental?id=reserve_a_car</code> â€” book a car; try an invalid pick (Saturday) â†’ inline red explanation, nothing saved.</div>
+</div>
+
+<h2><span class="reqno">15</span> All clients view car availability in the portal</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” widget 4-andriano; page 4-bocado; fixes 4-cabahug</span></p>
+<ul>
+  <li><b>Car Availability</b> widget (<code>1e95e7d893681310076630a97bba107d</code>, id <code>car_availability</code>): hero with live fleet count, type filter chips + "Available only", responsive cards (seats, rent, description), booked-range pills, "Â· maintenance" pills, per-car "Next free" date, Reserve deep-link <code>?id=reserve_a_car&amp;car=â€¦</code>.</li>
+  <li>Works anonymously; dates are Manila-correct after the <code>glide.sys.default.tz=Asia/Manila</code> fix + instance reboot (Dec 8).</li>
+</ul>
+<div class="demo"><b>Verify:</b> logged out, open <code>/carrental</code> â€” filter chips, pills, Next free all live; page shows "11 cars in the fleet".</div>
+</div>
+
+<h2><span class="reqno">16</span> Cancel a reservation 72 hours before the rental date</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>BR <b>"Cancel within 72 hours"</b> (before update, stateâ†’cancelled): aborts if pick-up is less than 72h away; <b>receptionist/admin bypass</b> (desk can always cancel); portal Cancel button in My Reservations surfaces the rule message.</li>
+</ul>
+<div class="demo"><b>Verify:</b> as test.patron cancel a booking starting &lt;72h â†’ rejected with message; &gt;72h â†’ succeeds + cancellation email.</div>
+</div>
+
+<h2><span class="reqno">17</span> Clients can update their reservations anytime</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” portal path</span></p>
+<ul>
+  <li><b>My Reservations</b> widget (<code>d340818d862145e5ab1d844020f6901e</code>): booking cards with state pills, Details link (portal form: state/applicant locked by UI policy "Portal reservation form - patron view"), Cancel action with ownership check.</li>
+  <li>Rule <b>"Patrons may only cancel"</b>: non-staff state changes restricted to <code>cancelled</code> (insert-safe early return; staff bypass) â€” patrons can't self-promote a reservation to closed.</li>
+  <li>Every client-visible change (dates, duration, car, remarks) triggers the update email (Req 24/25) after server-side re-validation.</li>
+</ul>
+<div class="demo"><b>Verify:</b> My Reservations â†’ Details â†’ change dates â†’ save â†’ success + "Reservation updated" email; try changing State by hand â†’ blocked by rule.</div>
+</div>
+
+<h2><span class="reqno">18</span> Driver and driver's license specified when reserving</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li><code>driver_name</code>, <code>drivers_license</code> mandatory in the dictionary; UI policy <b>"Require driver and license"</b>; portal form marks both required and blocks submit without them (guest + patron paths).</li>
+</ul>
+<div class="demo"><b>Verify:</b> submit the portal form with an empty license â†’ inline error.</div>
+</div>
+
+<h2><span class="reqno">19</span> Clients alerted how much the rent is</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 3 "Show rent total" onChange scripts + portal live estimate</span></p>
+<ul>
+  <li>Platform forms: 3 onChange client scripts (Car / Start Date / End Date) compute rent Ã— days and alert the total.</li>
+  <li>Portal (primary UX): the sidebar "Estimated rent" card recalculates live as car/dates change, with day count and pick-up/return summary; overlap warnings show before submit.</li>
+</ul>
+<div class="demo"><b>Verify:</b> on the reserve form pick CX-5, 12-01â†’12-02 (â‚±3,000) then extend to 12-03 (â‚±6,000) â€” total updates instantly.</div>
+</div>
+
+<h2><span class="reqno">20</span> Cars can't be booked outside business days</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>BR <b>"Business days only"</b> (order 100): start date must exist on the calendar and not be a holiday (re-checks when start_date changes); portal validates the same before submit (chips show bookable days, holidays red).</li>
+  <li>Verified: Saturday blocked, holiday (Dec 25) blocked, business day accepted.</li>
+</ul>
+<div class="demo"><b>Verify:</b> try pick-up on 2026-12-26 (Sat) â†’ "not a registered business day".</div>
+</div>
+
+<h2><span class="reqno">21</span> Patrons can reserve daily, weekly, or monthly</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>BR <b>"Patron rental duration"</b> (order 100, staff bypass): non-staff inserts restricted to the three allowed values; portal offers exactly those in the dropdown.</li>
+</ul>
+<div class="demo"><b>Verify:</b> portal duration dropdown = Daily/Weekly/Monthly only.</div>
+</div>
+
+<h2><span class="reqno">22</span> A car can be unavailable on non-holidays / within business days</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” per-date windows (upgraded from a global flag)</span></p>
+<ul>
+  <li><code>..._car_unavail</code> table: car, start_date, end_date, reason (choice), notes â€” dated out-of-service windows per car.</li>
+  <li>BR <b>"Unavailability date sanity"</b> (on car_unavail, rejects inverted windows) and <b>"Car out of service for dates"</b> (order 92: aborts overlapping reservations); BR <b>"Car out of service"</b> (order 90) blocks cars flagged unavailable outright.</li>
+  <li>Surfaced everywhere: maintenance pills on availability cards, maintenance chips + client warning on the reserve form, "Out of service (dates)" status on the Dashboard fleet table; live-tested (window 12-10â†’12-12 blocks 12-11â†’12-12, allows 12-14â†’12-15).</li>
+</ul>
+<div class="demo"><b>Verify:</b> New Car Unavailability module â†’ add a window â†’ attempt an overlapping booking â†’ clean abort message with dates.</div>
+</div>
+
+<h2><span class="reqno">23</span> Receptionists notified via email when a car is reserved</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” desk alert 4-cabahug; received 4-andriano</span></p>
+<ul>
+  <li>Notification <b>"New reservation â€” notify desk"</b> (insert): recipient_users = test.receptionist + test.admin, branded HTML.</li>
+  <li>Companion client email <b>"Reservation received"</b> (insert, state=reserved).</li>
+  <li>Recipients resolve <code>applicant.email</code> with <code>guest_email</code> fallback; body uses <code>${car.name}</code> (bare <code>${car}</code> resolves empty at insert â€” known platform gotcha).</li>
+</ul>
+<div class="demo"><b>Verify:</b> create a booking â†’ sys_email rows reach state <code>ready</code> then <code>processed</code> (SMTP verified live).</div>
+</div>
+
+<h2><span class="reqno">24</span> Receptionists notified via email when a reservation is updated</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-andriano</span></p>
+<ul>
+  <li>Notification <b>"Reservation updated"</b> (update): fires when car / start_date / end_date / rental_duration (or driver/license/remarks) changed and state â‰  cancelled â€” condition <code>carVALCHANGES^ORstart_dateVALCHANGES^â€¦^state!=cancelled^EQ</code>.</li>
+  <li>Desk also receives the separate alert (Req 23 recipients) on meaningful changes.</li>
+</ul>
+<div class="demo"><b>Verify:</b> change dates on an existing reservation â†’ update email to client; staff inbox gets the desk copy.</div>
+</div>
+
+<h2><span class="reqno">25</span> Clients notified when car details change (receptionists cc'd)</h2>
+<div class="item">
+<p><span class="status">DONE</span></p>
+<ul>
+  <li>Notification <b>"Reserved car changed"</b> (update, <code>carVALCHANGES</code>, state â‰  cancelled) â†’ client; staff cc handled by the desk alert (Req 23) which fires on the same insert/update events.</li>
+  <li>Plus <b>"Reservation cancelled"</b> (update, state=cancelled) â†’ client â€” closes the loop when a staff change cancels a booking.</li>
+</ul>
+<div class="demo"><b>Verify:</b> staff swap the car on an existing reservation â†’ client email "Your reserved car changed".</div>
+</div>
+
+<h2><span class="reqno">26</span> Clients can file a complaint (engine, battery, clean-up)</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” producer/page 4-cabahug; module 4-gaviola</span></p>
+<ul>
+  <li><code>..._complaint</code> table with issue choices Engine / Battery / Needs Clean-up / Other (+ details, status).</li>
+  <li>Record producer <b>File a Complaint</b> (<code>ad0801c2c7e0421192a4bc559a19ccaa</code>) on portal page <code>file_a_complaint</code> + module Complaints (900): variables complaint_type, complaint_details, submitter_type, affected_car (Select Box with all 11 cars â€” guest-proof), guest contact fields that auto-hide for logged-in users (catalog client script "Hide guest contact fields when logged in").</li>
+</ul>
+<div class="demo"><b>Verify:</b> portal â†’ File a Complaint â†’ pick type + car â†’ submit; record visible in Complaints module; logged-in users see no contact fields.</div>
+</div>
+
+<h2><span class="reqno">27</span> Administrators batch-import data</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” 4-cabahug</span></p>
+<ul>
+  <li>Data source <b>"Car Fleet CSV Import"</b> + transform map <b>"Car Fleet CSV Import to Car"</b> â†’ <code>_car</code> with 7 field mappings (name, type, seating_capacity, rent, available, insurance, description); staging table <code>..._car_import</code>.</li>
+  <li>Flow: Load Data (CSV â†’ staging) â†’ Transform (staging â†’ car table), standard import-set UI.</li>
+</ul>
+<div class="demo"><b>Verify:</b> System Import Sets â†’ Load Data with a sample fleet CSV â†’ Run Transform â†’ cars appear/update. (Import once before the demo so results are on screen.)</div>
+</div>
+
+<h2><span class="reqno">28</span> Receptionists batch-import car details</h2>
+<div class="item">
+<p><span class="status">DONE</span> <span class="who">â€” same pipeline, receptionist-facing data</span></p>
+<ul>
+  <li>The Car Fleet CSV import covers exactly the car-detail fields of Req 28, including rent, availability and the insurance checkbox; module access gives receptionists/admins the import path.</li>
+</ul>
+<div class="demo"><b>Verify:</b> same as Req 27 â€” one import run demonstrates both requirements.</div>
+</div>
+
+<h2>Cross-cutting guarantees (not in the numbered spec, but enforced)</h2>
+<div class="note">
+<ul>
+  <li><b>Per-day online booking cutoff</b> (15:00 default, per cal_day row): BR <b>"Booking cutoff"</b> (order 120) + widget pre-check; staff bypass for walk-ins.</li>
+  <li><b>No double booking</b>: widget overlap warnings + BR <b>"Car booked for those dates"</b> (95) + BR <b>"No double booking"</b> (110) â€” client warning, server abort.</li>
+  <li><b>Date sanity</b> BR (85): rejects missing/inverted ranges server-side, all bookers.</li>
+  <li><b>Security posture:</b> patron data isolation (own-rows only), guest create-only ACLs, basic-auth disabled by instance policy (portal is the client path), read-ACL notes documented in the Full Documentation PDF Â§8.</li>
+  <li><b>Quality evidence:</b> all 13 modules hard-tested; all booking guardrails live-tested valid+blocked paths; notifications verified through SMTP; portal verified anonymously and per-role via browser; naming standardized (no numeric prefixes anywhere).</li>
+</ul>
+</div>
+
+</body>
+</html>
